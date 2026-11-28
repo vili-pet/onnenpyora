@@ -50,7 +50,8 @@ function newId() {
 }
 
 function addTask(text) {
-  const clean = text.replace(/\s+/g, " ").replace(/^[-*•\d.)\]\s[]+/, "").trim().slice(0, 80);
+  if (spinning) return false;
+  const clean = text.replace(/\s+/g, " ").trim().replace(/^(?:[-*•]\s*|\d+[.)]\s+|\[[ xX]?\]\s*)+/, "").trim().slice(0, 80);
   if (!clean) return false;
   if (state.tasks.some((t) => t.text.toLowerCase() === clean.toLowerCase())) return false;
   state.tasks.push({ id: newId(), text: clean, color: COLORS[state.nextColor % COLORS.length] });
@@ -72,9 +73,8 @@ function completeTask(id) {
 
 function restoreTask(id) {
   const item = state.done.find((d) => d.id === id);
-  if (!item) return;
+  if (!item || !addTask(item.text)) return;
   state.done = state.done.filter((d) => d.id !== id);
-  addTask(item.text);
 }
 
 /* ---------- Wheel drawing ---------- */
@@ -402,6 +402,13 @@ els.clearDone.addEventListener("click", () => {
 });
 
 window.addEventListener("resize", setupCanvas);
+
+window.addEventListener("storage", (e) => {
+  if (e.key !== STORAGE_KEY || spinning) return;
+  state = loadState();
+  render();
+  drawWheel();
+});
 
 render();
 setupCanvas();

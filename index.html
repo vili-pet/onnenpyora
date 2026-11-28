@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tehtäväpyörä</title>
+  <meta name="description" content="Lisää tehtäväsi pyörään, pyöräytä ja tee se, minkä pyörä arpoo.">
+  <meta name="theme-color" content="#1f2a44">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tehtäväpyörä">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Tehtäväpyörä</h1>
+      <p class="lead">Lisää tehtäväsi, pyöräytä ja tee se, minkä pyörä arpoo.</p>
+    </header>
+
+    <section class="wheel-area" aria-label="Pyörä">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="600" height="600" role="img" aria-label="Onnenpyörä"></canvas>
+        <button id="spinBtn" class="hub" type="button">Pyöräytä</button>
+      </div>
+      <p id="hint" class="hint"></p>
+    </section>
+
+    <section class="card" aria-labelledby="tasksTitle">
+      <h2 id="tasksTitle">Tehtävät <span id="count" class="count"></span></h2>
+      <form id="addForm" class="add-row" autocomplete="off">
+        <input id="taskInput" type="text" maxlength="80" placeholder="Kirjoita tehtävä, esim. Tiskaa astiat" aria-label="Uusi tehtävä">
+        <button type="submit" class="btn primary">Lisää</button>
+      </form>
+      <ul id="taskList" class="task-list"></ul>
+      <details class="bulk">
+        <summary>Lisää monta kerralla</summary>
+        <p class="small">Liitä lista, yksi tehtävä per rivi. Voit kopioida tehtävät suoraan Todoistista tai Slackista.</p>
+        <textarea id="bulkInput" rows="5" placeholder="Pese pyykit&#10;Soita mummolle&#10;Vie roskat"></textarea>
+        <button id="bulkAdd" type="button" class="btn">Lisää kaikki</button>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="doneTitle">
+      <h2 id="doneTitle">Tehdyt</h2>
+      <ul id="doneList" class="done-list"></ul>
+      <p id="doneEmpty" class="small muted">Täällä näkyvät tehtävät, jotka olet merkinnyt tehdyiksi.</p>
+      <button id="clearDone" type="button" class="btn ghost" hidden>Tyhjennä tehdyt</button>
+    </section>
+
+    <footer class="foot small muted">Tehtäväsi tallentuvat vain tälle laitteelle.</footer>
+  </main>
+
+  <div id="result" class="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <p class="small muted">Pyörä arpoi sinulle:</p>
+      <h2 id="resultTitle" class="result-task"></h2>
+      <div class="dialog-actions">
+        <button id="markDone" type="button" class="btn primary">Tein sen!</button>
+        <button id="spinAgain" type="button" class="btn">Pyöräytä uudestaan</button>
+        <button id="closeResult" type="button" class="btn ghost">Myöhemmin</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>

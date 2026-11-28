@@ -348,6 +348,7 @@ function render() {
 
 els.addForm.addEventListener("submit", (e) => {
   e.preventDefault();
+  if (spinning) return;
   if (addTask(els.taskInput.value)) {
     saveState();
     render();
@@ -358,6 +359,7 @@ els.addForm.addEventListener("submit", (e) => {
 });
 
 els.bulkAdd.addEventListener("click", () => {
+  if (spinning) return;
   let added = 0;
   els.bulkInput.value.split(/\r?\n/).forEach((line) => { if (addTask(line)) added += 1; });
   if (added) {
